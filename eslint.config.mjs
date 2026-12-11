@@ -1,17 +1,17 @@
-
-import js from "@eslint/js";
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
+import js from '@eslint/js';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
+import prettier from 'eslint-config-prettier';
 
 export default defineConfig([
   {
-    ignores: ["dist/**", "node_modules/**", "coverage/**"],
+    ignores: ['dist/**', 'node_modules/**', 'coverage/**'],
   },
 
   // JavaScript files
   {
-    files: ["**/*.{js,mjs,cjs}"],
+    files: ['**/*.{js,mjs,cjs}'],
     extends: [js.configs.recommended],
     languageOptions: {
       globals: globals.node,
@@ -20,10 +20,11 @@ export default defineConfig([
 
   // TypeScript files
   {
-    files: ["**/*.{ts,mts,cts}"],
+    files: ['**/*.{ts,mts,cts}'],
     extends: [...tseslint.configs.recommended],
     languageOptions: {
       globals: globals.node,
     },
   },
+  prettier,
 ]);

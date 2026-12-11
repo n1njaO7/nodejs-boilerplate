@@ -16,7 +16,7 @@
     "types": ["node"],
     // and npm install -D @types/node
 
-     // Path Aliases
+    // Path Aliases
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
@@ -50,7 +50,7 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
