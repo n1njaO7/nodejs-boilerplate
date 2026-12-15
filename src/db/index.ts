@@ -1,1 +1,1 @@
-export { connectDB } from './connection.js';
+export { connectDB, disconnectDB } from './connection.js';
