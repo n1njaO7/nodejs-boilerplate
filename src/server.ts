@@ -3,6 +3,7 @@ import type { Server } from 'node:http';
 import app from './app.js';
 import { env } from '@config/env/index.js';
 import { connectDB, disconnectDB } from '@db/index.js';
+import { logger } from '@utils/index.js';
 
 let server: Server | undefined;
 let isShuttingDown = false;
@@ -15,10 +16,10 @@ const startServer = async (): Promise<void> => {
 
     // Start HTTP server after successful DB connection
     server = app.listen(env.PORT, () => {
-      console.log(`Server running on port ${env.PORT}`);
+      logger.info(`Server running on port ${env.PORT}`);
     });
   } catch (error) {
-    console.error('Application startup failed:', error);
+    logger.error('Application startup failed:', error);
     process.exit(1);
   }
 };
@@ -31,7 +32,7 @@ const gracefulShutdown = async (signal: string): Promise<void> => {
 
   isShuttingDown = true;
 
-  console.log(`${signal} received. Starting graceful shutdown...`);
+  logger.info(`${signal} received. Starting graceful shutdown...`);
 
   try {
     // Close HTTP server
@@ -50,17 +51,17 @@ const gracefulShutdown = async (signal: string): Promise<void> => {
         activeServer.closeAllConnections();
       });
 
-      console.log('HTTP server closed successfully');
+      logger.info('HTTP server closed successfully');
     }
 
     // Close MongoDB connection
     await disconnectDB();
 
-    console.log('Application shutdown completed');
+    logger.info('Application shutdown completed');
 
     process.exitCode = 0;
   } catch (error) {
-    console.error('Graceful shutdown failed:', error);
+    logger.error('Graceful shutdown failed:', error);
 
     process.exitCode = 1;
   }
