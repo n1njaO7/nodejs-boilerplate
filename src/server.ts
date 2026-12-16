@@ -19,7 +19,7 @@ const startServer = async (): Promise<void> => {
       logger.info(`Server running on port ${env.PORT}`);
     });
   } catch (error) {
-    logger.error('Application startup failed:', error);
+    logger.error({ err: error }, 'Application startup failed:');
     process.exit(1);
   }
 };
@@ -61,7 +61,7 @@ const gracefulShutdown = async (signal: string): Promise<void> => {
 
     process.exitCode = 0;
   } catch (error) {
-    logger.error('Graceful shutdown failed:', error);
+    logger.error({ err: error }, 'Graceful shutdown failed:');
 
     process.exitCode = 1;
   }

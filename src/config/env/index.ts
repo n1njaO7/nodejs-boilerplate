@@ -2,7 +2,6 @@ import 'dotenv/config';
 import { z } from 'zod';
 
 import envDefaults from './default.js';
-import { logger } from '@utils/index.js';
 
 // Environment schema
 const envSchema = z.object({
@@ -34,10 +33,10 @@ const envSchema = z.object({
 const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
-  logger.error('Invalid environment configuration:');
+  console.error('Invalid environment configuration:');
 
   for (const issue of result.error.issues) {
-    logger.error(`${issue.path.join('.')}: ${issue.message}`);
+    console.error(`${issue.path.join('.')}: ${issue.message}`);
   }
 
   process.exit(1);

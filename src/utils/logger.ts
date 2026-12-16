@@ -1,5 +1,4 @@
 import pino from 'pino';
-
 import { env } from '@config/env/index.js';
 
 const isDevelopment = env.NODE_ENV === 'development';
@@ -34,5 +33,4 @@ const logger = pino(
   },
   transport,
 );
-
 export default logger;
