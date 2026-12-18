@@ -14,6 +14,9 @@ const delay = (ms: number): Promise<void> => {
   });
 };
 
+// Mongoose sanitizeFilter
+mongoose.set('sanitizeFilter', true);
+
 // Database connection with retry
 export const connectDB = async (): Promise<void> => {
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
