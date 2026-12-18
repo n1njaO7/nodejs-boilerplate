@@ -1,15 +1,27 @@
 import express from 'express';
 import helmet from 'helmet';
+import cors from 'cors';
 
+import { env } from '@config/env/index.js';
 import { errorMiddleware } from '@middleware/index.js';
 
 const app = express();
 
-// Global middleware
-app.use(express.json());
-
 // Security middleware
 app.use(helmet());
+
+// Cors middleware
+app.use(
+  cors({
+    origin: env.CLIENT_URL,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
+
+// Global middleware
+app.use(express.json());
 
 app.get('/health', (_req, res) => {
   res.status(200).json({
