@@ -1,2 +1,3 @@
 export { default as errorMiddleware } from './error.middleware.js';
 export { default as rateLimitMiddleware } from './rate-limit.middleware.js';
+export { default as requestLogger } from './request-logger.js';

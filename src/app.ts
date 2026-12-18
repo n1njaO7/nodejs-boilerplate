@@ -3,7 +3,11 @@ import helmet from 'helmet';
 import cors from 'cors';
 
 import { env } from '@config/env/index.js';
-import { errorMiddleware, rateLimitMiddleware } from '@middleware/index.js';
+import {
+  errorMiddleware,
+  rateLimitMiddleware,
+  requestLogger,
+} from '@middleware/index.js';
 
 const app = express();
 
@@ -22,6 +26,9 @@ app.use(
 
 // Global middleware
 app.use(express.json());
+
+// Request logging
+app.use(requestLogger);
 
 // Rate limiting
 app.use(rateLimitMiddleware);
