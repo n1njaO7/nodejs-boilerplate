@@ -3,7 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 
 import { env } from '@config/env/index.js';
-import { errorMiddleware } from '@middleware/index.js';
+import { errorMiddleware, rateLimitMiddleware } from '@middleware/index.js';
 
 const app = express();
 
@@ -22,6 +22,9 @@ app.use(
 
 // Global middleware
 app.use(express.json());
+
+// Rate limiting
+app.use(rateLimitMiddleware);
 
 app.get('/health', (_req, res) => {
   res.status(200).json({
