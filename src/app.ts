@@ -33,6 +33,7 @@ app.use(requestLogger);
 // Rate limiting
 app.use(rateLimitMiddleware);
 
+//Health Endpoint
 app.get('/health', (_req, res) => {
   res.status(200).json({
     success: true,
