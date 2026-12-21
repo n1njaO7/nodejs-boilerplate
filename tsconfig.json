@@ -22,6 +22,7 @@
       "@/*": ["./src/*"],
       "@config/*": ["./src/config/*"],
       "@modules/*": ["./src/modules/*"],
+      "@models/*": ["./src/models/*"],
       "@utils/*": ["./src/utils/*"],
       "@middleware/*": ["./src/middleware/*"],
       "@constants/*": ["./src/constants/*"],
