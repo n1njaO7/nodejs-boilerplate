@@ -3,11 +3,14 @@ import helmet from 'helmet';
 import cors from 'cors';
 
 import { env } from '@config/env/index.js';
+
 import {
   errorMiddleware,
   rateLimitMiddleware,
   requestLogger,
 } from '@middleware/index.js';
+
+import routes from './routes/index.js';
 
 const app = express();
 
@@ -40,6 +43,9 @@ app.get('/health', (_req, res) => {
     message: 'Server is running',
   });
 });
+
+// Mount all application API routes.
+app.use('/api', routes);
 
 // Global error handling middleware
 app.use(errorMiddleware);
