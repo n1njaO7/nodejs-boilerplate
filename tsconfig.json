@@ -24,6 +24,7 @@
       "@modules/*": ["./src/modules/*"],
       "@utils/*": ["./src/utils/*"],
       "@middleware/*": ["./src/middleware/*"],
+      "@constants/*": ["./src/constants/*"],
       "@db/*": ["./src/db/*"]
     },
 
