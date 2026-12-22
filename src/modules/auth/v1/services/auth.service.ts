@@ -1,4 +1,4 @@
-import { User } from '@models/index.js';
+import { User, RefreshSession } from '@models/index.js';
 import {
   AppError,
   comparePassword,
@@ -7,7 +7,6 @@ import {
   hashToken,
 } from '@utils/index.js';
 import { randomUUID } from 'node:crypto';
-import { RefreshSession } from '@models/index.js';
 
 // Register a new user.
 export const registerUser = async (
