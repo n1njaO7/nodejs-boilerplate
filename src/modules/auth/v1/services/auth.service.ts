@@ -5,6 +5,7 @@ import {
   generateAccessToken,
   generateRefreshToken,
   hashToken,
+  verifyRefreshToken,
 } from '@utils/index.js';
 import { randomUUID } from 'node:crypto';
 
@@ -91,5 +92,58 @@ export const loginUser = async (email: string, password: string) => {
       role: user.role,
       isActive: user.isActive,
     },
+  };
+};
+
+// Refresh the user's access and refresh tokens.
+export const refreshUserTokens = async (token: string) => {
+  // Verify the refresh token signature and expiration.
+  const decoded = verifyRefreshToken(token);
+
+  // Find the matching refresh session using its hash.
+  const session = await RefreshSession.findOne({
+    userId: decoded.userId,
+    tokenHash: hashToken(token),
+    revokedAt: null,
+    expiresAt: { $gt: new Date() },
+  });
+
+  if (!session) {
+    throw new AppError(401, 'Invalid or revoked refresh token');
+  }
+
+  // Find the active user associated with the session.
+  const user = await User.findById(decoded.userId);
+
+  if (!user || !user.isActive) {
+    throw new AppError(401, 'Invalid refresh token');
+  }
+
+  // Generate new access and refresh tokens.
+  const accessToken = generateAccessToken({
+    userId: user._id.toString(),
+    role: user.role,
+  });
+
+  const refreshToken = generateRefreshToken({
+    userId: user._id.toString(),
+  });
+
+  // Revoke the old refresh session.
+  session.revokedAt = new Date();
+  await session.save();
+
+  // Store the new refresh token hash in the same token family.
+  await RefreshSession.create({
+    userId: user._id,
+    tokenHash: hashToken(refreshToken),
+    familyId: session.familyId,
+    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+  });
+
+  // Return the rotated tokens.
+  return {
+    accessToken,
+    refreshToken,
   };
 };
