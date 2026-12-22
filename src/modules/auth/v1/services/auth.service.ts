@@ -1,5 +1,5 @@
 import { User } from '@models/index.js';
-import { AppError, hashPassword } from '@utils/index.js';
+import { AppError } from '@utils/index.js';
 
 // Register a new user.
 export const registerUser = async (
@@ -14,14 +14,11 @@ export const registerUser = async (
     throw new AppError(409, 'Email is already registered');
   }
 
-  // Hash the password before saving it.
-  const hashedPassword = await hashPassword(password);
-
-  // Create the user with the default role and active status.
+  // Create the user with the default role and the pre-save hook hashes the password in user model.
   const user = await User.create({
     name,
     email,
-    password: hashedPassword,
+    password,
   });
 
   // Return only safe user details.
