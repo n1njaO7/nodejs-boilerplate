@@ -10,4 +10,5 @@ export type UserRole = (typeof USER_ROLES)[keyof typeof USER_ROLES];
 // Centralized MongoDB model and collection names.
 export const COLLECTION_NAMES = {
   USER: 'User',
+  REFRESH_SESSION: 'RefreshSession',
 } as const;
