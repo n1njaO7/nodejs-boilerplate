@@ -1,5 +1,13 @@
 import { User } from '@models/index.js';
-import { AppError, comparePassword } from '@utils/index.js';
+import {
+  AppError,
+  comparePassword,
+  generateAccessToken,
+  generateRefreshToken,
+  hashToken,
+} from '@utils/index.js';
+import { randomUUID } from 'node:crypto';
+import { RefreshSession } from '@models/index.js';
 
 // Register a new user.
 export const registerUser = async (
@@ -52,12 +60,37 @@ export const loginUser = async (email: string, password: string) => {
     throw new AppError(403, 'Your account is inactive');
   }
 
+  // Generate access and refresh tokens after authentication.
+  const accessToken = generateAccessToken({
+    userId: user._id.toString(),
+    role: user.role,
+  });
+
+  const refreshToken = generateRefreshToken({
+    userId: user._id.toString(),
+  });
+
+  // Create a unique token family for this login session.
+  const familyId = randomUUID();
+
+  // Store only the hashed refresh token in MongoDB.
+  await RefreshSession.create({
+    userId: user._id,
+    tokenHash: hashToken(refreshToken),
+    familyId,
+    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+  });
+
   // Return safe user details after successful authentication.
   return {
-    id: user._id.toString(),
-    name: user.name,
-    email: user.email,
-    role: user.role,
-    isActive: user.isActive,
+    accessToken,
+    refreshToken,
+    user: {
+      id: user._id.toString(),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      isActive: user.isActive,
+    },
   };
 };
