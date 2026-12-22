@@ -11,6 +11,7 @@ interface AccessTokenPayload {
 // Generate a signed JWT access token.
 export const generateAccessToken = (payload: AccessTokenPayload): string => {
   return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
+    algorithm: 'HS256',
     expiresIn: '15m',
   });
 };
