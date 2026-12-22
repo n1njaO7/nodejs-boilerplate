@@ -71,7 +71,7 @@ userSchema.pre('save', async function () {
 });
 
 // Create the User model from the schema.
-const User = mongoose.model<IUser>(COLLECTION_NAMES.USER, userSchema, 'users');
+const User = mongoose.model<IUser>(COLLECTION_NAMES.USER, userSchema);
 
 // Export the User model.
 export default User;

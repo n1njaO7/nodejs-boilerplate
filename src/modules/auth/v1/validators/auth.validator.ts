@@ -12,7 +12,12 @@ export const registerSchema = z.object({
     .string()
     .trim()
     .email('Please provide a valid email address')
+    .max(254, 'Email cannot exceed 254 characters')
     .toLowerCase(),
 
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(72, 'Password cannot exceed 72 characters')
+    .refine((value) => !/\s/.test(value), 'Password must not contain spaces'),
 });
