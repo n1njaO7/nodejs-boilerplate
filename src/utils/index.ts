@@ -7,4 +7,5 @@ export {
   generateAccessToken,
   generateRefreshToken,
   hashToken,
+  verifyRefreshToken,
 } from './token.js';
