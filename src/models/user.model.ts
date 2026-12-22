@@ -3,6 +3,7 @@ import mongoose, { Schema } from 'mongoose';
 
 // Import user roles and role type.
 import { USER_ROLES, type UserRole } from '@constants/index.js';
+import { hashPassword } from '@utils/index.js';
 
 // Define the User document interface.
 interface IUser {
@@ -30,6 +31,7 @@ const userSchema = new Schema<IUser>(
       unique: true,
       lowercase: true,
       trim: true,
+      maxlength: [254, 'Email cannot exceed 254 characters'],
     },
 
     password: {
@@ -53,6 +55,16 @@ const userSchema = new Schema<IUser>(
     timestamps: true,
   },
 );
+
+// Create a unique index on email.
+userSchema.index({ email: 1 }, { unique: true });
+
+// Hash the password before saving a new or modified password.
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+
+  this.password = await hashPassword(this.password);
+});
 
 // Create the User model from the schema.
 const User = mongoose.model<IUser>('User', userSchema);
