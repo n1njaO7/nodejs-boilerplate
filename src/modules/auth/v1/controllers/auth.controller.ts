@@ -1,10 +1,19 @@
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
-import { asyncHandler, sendSuccess } from '@utils/index.js';
+import {
+  AppError,
+  asyncHandler,
+  sendSuccess,
+  setRefreshTokenCookie,
+} from '@utils/index.js';
 import { registerSchema, loginSchema } from '../validators/auth.validator.js';
 
-import { registerUser, loginUser } from '../services/auth.service.js';
+import {
+  registerUser,
+  loginUser,
+  refreshUserTokens,
+} from '../services/auth.service.js';
 
 // Infer the registration input type from the Zod schema.
 type RegisterInput = z.infer<typeof registerSchema>;
@@ -37,5 +46,28 @@ export const loginController: RequestHandler = asyncHandler(
 
     // Return the authenticated user's safe details.
     return sendSuccess(res, 200, 'Login successful', user);
+  },
+);
+
+// Handle refresh token requests.
+export const refreshTokenController: RequestHandler = asyncHandler(
+  async (req, res) => {
+    // Read the refresh token from the HTTP-only cookie.
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (!refreshToken) {
+      throw new AppError(401, 'Refresh token is required');
+    }
+
+    // Generate new tokens using the refresh token service.
+    const tokens = await refreshUserTokens(refreshToken);
+
+    // Update the refresh token cookie.
+    setRefreshTokenCookie(res, tokens.refreshToken);
+
+    // Return the new access token.
+    return sendSuccess(res, 200, 'Token refreshed successfully', {
+      accessToken: tokens.accessToken,
+    });
   },
 );

@@ -98,7 +98,12 @@ export const loginUser = async (email: string, password: string) => {
 // Refresh the user's access and refresh tokens.
 export const refreshUserTokens = async (token: string) => {
   // Verify the refresh token signature and expiration.
-  const decoded = verifyRefreshToken(token);
+  let decoded;
+  try {
+    decoded = verifyRefreshToken(token);
+  } catch {
+    throw new AppError(401, 'Invalid or expired refresh token');
+  }
 
   // Find the matching refresh session using its hash.
   const session = await RefreshSession.findOne({
