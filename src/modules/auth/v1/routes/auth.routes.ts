@@ -5,6 +5,7 @@ import {
   registerController,
   loginController,
   refreshTokenController,
+  logoutController,
 } from '../controllers/auth.controller.js';
 import { registerSchema, loginSchema } from '../validators/auth.validator.js';
 
@@ -18,5 +19,8 @@ router.post('/login', validateRequest(loginSchema), loginController);
 
 // Refresh the user's authentication tokens.
 router.post('/refresh', refreshTokenController);
+
+// Log out the current user and revoke their refresh session.
+router.post('/logout', logoutController);
 
 export default router;
