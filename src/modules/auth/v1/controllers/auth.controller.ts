@@ -7,6 +7,7 @@ import {
   sendSuccess,
   setRefreshTokenCookie,
 } from '@utils/index.js';
+
 import { registerSchema, loginSchema } from '../validators/auth.validator.js';
 
 import {
@@ -44,8 +45,14 @@ export const loginController: RequestHandler = asyncHandler(
     // Authenticate the user.
     const user = await loginUser(email, password);
 
-    // Return the authenticated user's safe details.
-    return sendSuccess(res, 200, 'Login successful', user);
+    // Store the refresh token in an HTTP-only cookie.
+    setRefreshTokenCookie(res, user.refreshToken);
+
+    // Return the access token and safe user details.
+    return sendSuccess(res, 200, 'Login successful', {
+      accessToken: user.accessToken,
+      user: user.user,
+    });
   },
 );
 
