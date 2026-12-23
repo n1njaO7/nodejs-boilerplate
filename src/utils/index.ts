@@ -9,3 +9,8 @@ export {
   hashToken,
   verifyRefreshToken,
 } from './token.js';
+// Export authentication cookie utilities.
+export {
+  setRefreshTokenCookie,
+  clearRefreshTokenCookie,
+} from './auth-cookie.js';

@@ -9,8 +9,8 @@ import {
   rateLimitMiddleware,
   requestLogger,
 } from '@middleware/index.js';
-
 import routes from './routes/index.js';
+import cookieParser from 'cookie-parser';
 
 const app = express();
 
@@ -43,6 +43,9 @@ app.get('/health', (_req, res) => {
     message: 'Server is running',
   });
 });
+
+// Parse cookies.
+app.use(cookieParser());
 
 // Mount all application API routes.
 app.use('/api', routes);
