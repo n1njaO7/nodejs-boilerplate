@@ -152,3 +152,33 @@ export const refreshUserTokens = async (token: string) => {
     refreshToken,
   };
 };
+
+// Logout a user by revoking their refresh session.
+export const logoutUser = async (token: string) => {
+  // Verify the refresh token before revoking its session.
+  let decoded;
+
+  try {
+    decoded = verifyRefreshToken(token);
+  } catch {
+    throw new AppError(401, 'Invalid or expired refresh token');
+  }
+
+  // Find the active refresh session using its token hash.
+  const session = await RefreshSession.findOne({
+    userId: decoded.userId,
+    tokenHash: hashToken(token),
+    revokedAt: null,
+    expiresAt: { $gt: new Date() },
+  });
+
+  if (!session) {
+    throw new AppError(401, 'Invalid or revoked refresh token');
+  }
+
+  // Revoke the current refresh session.
+  session.revokedAt = new Date();
+  await session.save();
+
+  return { message: 'Logged out successfully' };
+};
