@@ -105,16 +105,36 @@ export const refreshUserTokens = async (token: string) => {
     throw new AppError(401, 'Invalid or expired refresh token');
   }
 
-  // Find the matching refresh session using its hash.
+  // // Find the matching refresh session using its hash.
+  // const session = await RefreshSession.findOne({
+  //   userId: decoded.userId,
+  //   tokenHash: hashToken(token),
+  //   revokedAt: null,
+  //   expiresAt: { $gt: new Date() },
+  // });
+
+  // Find the refresh session using its token hash.
   const session = await RefreshSession.findOne({
     userId: decoded.userId,
     tokenHash: hashToken(token),
-    revokedAt: null,
-    expiresAt: { $gt: new Date() },
   });
 
   if (!session) {
     throw new AppError(401, 'Invalid or revoked refresh token');
+  }
+
+  // Detect reuse of an already revoked refresh token.
+  if (session.revokedAt) {
+    await RefreshSession.updateMany(
+      { familyId: session.familyId, revokedAt: null },
+      { $set: { revokedAt: new Date() } },
+    );
+    throw new AppError(401, 'Refresh token reuse detected');
+  }
+
+  // Reject expired refresh sessions.
+  if (session.expiresAt <= new Date()) {
+    throw new AppError(401, 'Refresh token expired');
   }
 
   // Find the active user associated with the session.
