@@ -6,6 +6,7 @@ import {
   asyncHandler,
   sendSuccess,
   setRefreshTokenCookie,
+  clearRefreshTokenCookie,
 } from '@utils/index.js';
 
 import { registerSchema, loginSchema } from '../validators/auth.validator.js';
@@ -14,6 +15,7 @@ import {
   registerUser,
   loginUser,
   refreshUserTokens,
+  logoutUser,
 } from '../services/auth.service.js';
 
 // Infer the registration input type from the Zod schema.
@@ -76,5 +78,25 @@ export const refreshTokenController: RequestHandler = asyncHandler(
     return sendSuccess(res, 200, 'Token refreshed successfully', {
       accessToken: tokens.accessToken,
     });
+  },
+);
+
+// Handle user logout requests.
+export const logoutController: RequestHandler = asyncHandler(
+  async (req, res) => {
+    // Read the refresh token from the HTTP-only cookie.
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (!refreshToken) {
+      throw new AppError(401, 'Refresh token is required');
+    }
+
+    // Revoke the user's current refresh session.
+    await logoutUser(refreshToken);
+
+    // Clear the refresh token cookie.
+    clearRefreshTokenCookie(res);
+
+    return sendSuccess(res, 200, 'Logged out successfully', null);
   },
 );
