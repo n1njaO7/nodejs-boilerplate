@@ -1,3 +1,5 @@
+import mongoose from 'mongoose';
+
 import { User, RefreshSession } from '@models/index.js';
 import {
   AppError,
@@ -189,7 +191,7 @@ export const logoutUser = async (token: string) => {
     userId: decoded.userId,
     tokenHash: hashToken(token),
     revokedAt: null,
-    expiresAt: { $gt: new Date() },
+    expiresAt: mongoose.trusted({ $gt: new Date() }),
   });
 
   if (!session) {
