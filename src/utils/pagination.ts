@@ -4,8 +4,18 @@ interface PaginationOptions {
   limit: number;
 }
 
+// Define pagination metadata.
+interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
+
 // Calculate pagination values.
-const getPagination = (
+export const getPagination = (
   page: number,
   limit: number,
 ): PaginationOptions & { skip: number } => {
@@ -18,4 +28,20 @@ const getPagination = (
   };
 };
 
-export default getPagination;
+// Generate pagination metadata.
+export const getPaginationMeta = (
+  total: number,
+  page: number,
+  limit: number,
+): PaginationMeta => {
+  const totalPages = Math.ceil(total / limit);
+
+  return {
+    page,
+    limit,
+    total,
+    totalPages,
+    hasNextPage: page < totalPages,
+    hasPrevPage: page > 1,
+  };
+};
