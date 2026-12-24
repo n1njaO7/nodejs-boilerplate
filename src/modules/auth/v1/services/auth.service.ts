@@ -107,14 +107,6 @@ export const refreshUserTokens = async (token: string) => {
     throw new AppError(401, 'Invalid or expired refresh token');
   }
 
-  // // Find the matching refresh session using its hash.
-  // const session = await RefreshSession.findOne({
-  //   userId: decoded.userId,
-  //   tokenHash: hashToken(token),
-  //   revokedAt: null,
-  //   expiresAt: { $gt: new Date() },
-  // });
-
   // Find the refresh session using its token hash.
   const session = await RefreshSession.findOne({
     userId: decoded.userId,
