@@ -11,6 +11,7 @@ import {
 } from '@middleware/index.js';
 import routes from './routes/index.js';
 import cookieParser from 'cookie-parser';
+import { swaggerServe, swaggerSetup } from './docs/swagger.js';
 
 const app = express();
 
@@ -46,6 +47,9 @@ app.get('/health', (_req, res) => {
 
 // Parse cookies.
 app.use(cookieParser());
+
+// Mount Swagger API documentation.
+app.use('/api-docs', swaggerServe, swaggerSetup);
 
 // Mount all application API routes.
 app.use('/api', routes);
