@@ -32,7 +32,7 @@ const userSchema = new Schema<IUser>(
     email: {
       type: String,
       required: [true, 'Email is required'],
-      unique: [true, 'Also creating unique index'],
+      unique: true, //Also creating unique index
       lowercase: true,
       trim: true,
       maxlength: [254, 'Email cannot exceed 254 characters'],
