@@ -30,13 +30,12 @@ const swaggerDocument = {
         name: 'refreshToken',
         description: 'HTTP-only refresh token cookie received during login.',
       },
-    },
-
-    bearerAuth: {
-      type: 'http',
-      scheme: 'bearer',
-      bearerFormat: 'JWT',
-      description: 'Enter the JWT access token.',
+      bearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'Enter the JWT access token.',
+      },
     },
 
     schemas: {
