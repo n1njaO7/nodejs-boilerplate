@@ -23,7 +23,63 @@ const swaggerDocument = {
     { name: 'Admin', description: 'Admin APIs' },
   ],
 
-  paths: {},
+  paths: {
+    '/api/auth/register': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Register a new user',
+
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['name', 'email', 'password'],
+                properties: {
+                  name: {
+                    type: 'string',
+                    minLength: 2,
+                    maxLength: 50,
+                    example: 'Rahul Kumar',
+                  },
+                  email: {
+                    type: 'string',
+                    format: 'email',
+                    maxLength: 254,
+                    example: 'rahul@example.com',
+                  },
+                  password: {
+                    type: 'string',
+                    format: 'password',
+                    minLength: 8,
+                    maxLength: 72,
+                    pattern: '^\\S+$',
+                    example: 'Password@123',
+                  },
+                },
+              },
+            },
+          },
+        },
+
+        responses: {
+          201: {
+            description: 'User registered successfully',
+          },
+          400: {
+            description: 'Validation failed',
+          },
+          409: {
+            description: 'User already exists',
+          },
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
+  },
 };
 
 // Export Swagger UI middleware.
