@@ -32,6 +32,13 @@ const swaggerDocument = {
       },
     },
 
+    bearerAuth: {
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+      description: 'Enter the JWT access token.',
+    },
+
     schemas: {
       UserResponse: {
         type: 'object',
