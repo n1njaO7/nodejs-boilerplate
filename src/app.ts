@@ -11,7 +11,7 @@ import {
 } from '@middleware/index.js';
 import routes from './routes/index.js';
 import cookieParser from 'cookie-parser';
-import { swaggerServe, swaggerSetup } from './docs/swagger.js';
+import { swaggerDocument, swaggerServe, swaggerSetup } from './docs/swagger.js';
 
 const app = express();
 
@@ -47,6 +47,11 @@ app.get('/health', (_req, res) => {
 
 // Parse cookies.
 app.use(cookieParser());
+
+// Expose OpenAPI specification as JSON.
+app.get('/api-docs/swagger.json', (_req, res) => {
+  res.json(swaggerDocument);
+});
 
 // Mount Swagger API documentation.
 app.use('/api-docs', swaggerServe, swaggerSetup);
