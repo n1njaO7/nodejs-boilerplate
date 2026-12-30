@@ -359,6 +359,65 @@ const swaggerDocument = {
         },
       },
     },
+
+    // Get Authenticated User API
+    '/api/users/me': {
+      get: {
+        tags: ['Users'],
+        summary: 'Get authenticated user',
+
+        description:
+          'Returns the authenticated user details from the verified JWT access token.',
+
+        // Require JWT access token.
+        security: [{ bearerAuth: [] }],
+
+        responses: {
+          200: {
+            description: 'Authenticated user access granted',
+
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'Authenticated user access granted',
+                    },
+                    user: {
+                      type: 'object',
+                      properties: {
+                        userId: {
+                          type: 'string',
+                          example: '507f1f77bcf86cd799439011',
+                        },
+                        role: {
+                          type: 'string',
+                          example: 'user',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+
+          401: {
+            description: 'Missing, invalid or expired access token',
+          },
+
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
   },
 };
 
