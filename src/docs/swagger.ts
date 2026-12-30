@@ -1,6 +1,5 @@
 import swaggerUi from 'swagger-ui-express';
 
-// Define the OpenAPI documentation.
 const swaggerDocument = {
   openapi: '3.0.0',
 
@@ -53,6 +52,7 @@ const swaggerDocument = {
   },
 
   paths: {
+    //Register Api
     '/api/auth/register': {
       post: {
         tags: ['Auth'],
@@ -91,7 +91,6 @@ const swaggerDocument = {
             },
           },
         },
-
         responses: {
           201: {
             description: 'User registered successfully',
@@ -109,28 +108,7 @@ const swaggerDocument = {
                       example: 'User registered successfully',
                     },
                     data: {
-                      type: 'object',
-                      properties: {
-                        id: {
-                          type: 'string',
-                          example: '507f1f77bcf86cd799439011',
-                        },
-                        name: {
-                          type: 'string',
-                          example: 'Rahul Kumar',
-                        },
-                        email: {
-                          type: 'string',
-                          format: 'email',
-                          example: 'rahul@example.com',
-                        },
-                        role: {
-                          type: 'string',
-                        },
-                        isActive: {
-                          type: 'boolean',
-                        },
-                      },
+                      $ref: '#/components/schemas/UserResponse',
                     },
                   },
                 },
@@ -142,6 +120,60 @@ const swaggerDocument = {
           },
           409: {
             description: 'User already exists',
+          },
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
+
+    //Login Api
+    '/api/auth/login': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Login an existing user',
+
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['email', 'password'],
+                properties: {
+                  email: {
+                    type: 'string',
+                    format: 'email',
+                    maxLength: 254,
+                    example: 'rahul@example.com',
+                  },
+                  password: {
+                    type: 'string',
+                    format: 'password',
+                    minLength: 1,
+                    maxLength: 72,
+                    pattern: '^\\S+$',
+                    example: 'Password@123',
+                  },
+                },
+              },
+            },
+          },
+        },
+
+        responses: {
+          200: {
+            description: 'Login successful',
+          },
+          400: {
+            description: 'Validation failed',
+          },
+          401: {
+            description: 'Invalid email or password',
+          },
+          403: {
+            description: 'Account is inactive',
           },
           500: {
             description: 'Internal server error',
