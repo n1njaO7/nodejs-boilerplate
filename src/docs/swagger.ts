@@ -23,6 +23,35 @@ const swaggerDocument = {
     { name: 'Admin', description: 'Admin APIs' },
   ],
 
+  components: {
+    schemas: {
+      UserResponse: {
+        type: 'object',
+        properties: {
+          id: {
+            type: 'string',
+            example: '507f1f77bcf86cd799439011',
+          },
+          name: {
+            type: 'string',
+            example: 'Rahul Kumar',
+          },
+          email: {
+            type: 'string',
+            format: 'email',
+            example: 'rahul@example.com',
+          },
+          role: {
+            type: 'string',
+          },
+          isActive: {
+            type: 'boolean',
+          },
+        },
+      },
+    },
+  },
+
   paths: {
     '/api/auth/register': {
       post: {
