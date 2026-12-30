@@ -165,6 +165,14 @@ const swaggerDocument = {
         responses: {
           200: {
             description: 'Login successful',
+            headers: {
+              'Set-Cookie': {
+                description: 'HTTP-only refresh token cookie',
+                schema: {
+                  type: 'string',
+                },
+              },
+            },
             content: {
               'application/json': {
                 schema: {
@@ -210,9 +218,73 @@ const swaggerDocument = {
         },
       },
     },
+
+    // Refresh Token API
+    '/api/auth/refresh': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Refresh access token',
+
+        description:
+          'Generates a new access token and rotates the refresh token using the HTTP-only cookie.',
+
+        // Require refresh token cookie.
+        security: [{ refreshCookie: [] }],
+
+        responses: {
+          200: {
+            description: 'Token refreshed successfully',
+
+            headers: {
+              'Set-Cookie': {
+                description: 'Rotated HTTP-only refresh token cookie',
+                schema: {
+                  type: 'string',
+                },
+              },
+            },
+
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'Token refreshed successfully',
+                    },
+                    data: {
+                      type: 'object',
+                      properties: {
+                        accessToken: {
+                          type: 'string',
+                          description: 'New JWT access token',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+
+          401: {
+            description: 'Missing, invalid, expired or reused refresh token',
+          },
+
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
   },
 };
 
-// Export Swagger UI middleware.
+// Export Swagger UI middleware
 export const swaggerServe = swaggerUi.serve;
 export const swaggerSetup = swaggerUi.setup(swaggerDocument);
