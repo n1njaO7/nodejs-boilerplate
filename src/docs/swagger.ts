@@ -63,6 +63,27 @@ const swaggerDocument = {
           },
         },
       },
+
+      // the common API error response.
+      ErrorResponse: {
+        type: 'object',
+        required: ['success', 'status', 'message'],
+        properties: {
+          success: {
+            type: 'boolean',
+            example: false,
+          },
+          status: {
+            type: 'string',
+            enum: ['fail', 'error'],
+            example: 'fail',
+          },
+          message: {
+            type: 'string',
+            example: 'Invalid email or password',
+          },
+        },
+      },
     },
   },
 
