@@ -291,6 +291,65 @@ const swaggerDocument = {
         },
       },
     },
+
+    // Logout API
+    '/api/auth/logout': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Logout current user',
+
+        description:
+          'Revokes the current refresh token session and clears the HTTP-only refresh token cookie.',
+
+        // Require refresh token cookie.
+        security: [{ refreshCookie: [] }],
+
+        responses: {
+          200: {
+            description: 'Logged out successfully',
+
+            headers: {
+              'Set-Cookie': {
+                description: 'Clears the HTTP-only refresh token cookie',
+                schema: {
+                  type: 'string',
+                },
+              },
+            },
+
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'Logged out successfully',
+                    },
+                    data: {
+                      nullable: true,
+                      example: null,
+                    },
+                  },
+                },
+              },
+            },
+          },
+
+          401: {
+            description: 'Missing, invalid or revoked refresh token',
+          },
+
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
   },
 };
 
