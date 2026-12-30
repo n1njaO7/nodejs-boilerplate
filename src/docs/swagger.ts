@@ -338,7 +338,9 @@ const swaggerDocument = {
                       example: 'Logged out successfully',
                     },
                     data: {
+                      type: 'string',
                       nullable: true,
+                      enum: [null],
                       example: null,
                     },
                   },
