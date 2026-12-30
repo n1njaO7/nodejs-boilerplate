@@ -165,6 +165,35 @@ const swaggerDocument = {
         responses: {
           200: {
             description: 'Login successful',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'Login successful',
+                    },
+                    data: {
+                      type: 'object',
+                      properties: {
+                        accessToken: {
+                          type: 'string',
+                          description: 'JWT access token',
+                        },
+                        user: {
+                          $ref: '#/components/schemas/UserResponse',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
           },
           400: {
             description: 'Validation failed',
