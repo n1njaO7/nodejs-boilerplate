@@ -417,6 +417,56 @@ const swaggerDocument = {
         },
       },
     },
+
+    // Admin Dashboard API
+    '/api/admin/dashboard': {
+      get: {
+        tags: ['Admin'],
+        summary: 'Get admin dashboard',
+
+        description:
+          'Allows access only to authenticated users with the admin role.',
+
+        // Require JWT access token.
+        security: [{ bearerAuth: [] }],
+
+        responses: {
+          200: {
+            description: 'Admin access granted',
+
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'Admin access granted',
+                    },
+                  },
+                },
+              },
+            },
+          },
+
+          401: {
+            description: 'Missing, invalid or expired access token',
+          },
+
+          403: {
+            description: 'Access denied. Admin role required.',
+          },
+
+          500: {
+            description: 'Internal server error',
+          },
+        },
+      },
+    },
   },
 };
 
