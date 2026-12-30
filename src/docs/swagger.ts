@@ -64,7 +64,7 @@ const swaggerDocument = {
         },
       },
 
-      // the common API error response.
+      // Define the common API error response.
       ErrorResponse: {
         type: 'object',
         required: ['success', 'status', 'message'],
@@ -76,11 +76,87 @@ const swaggerDocument = {
           status: {
             type: 'string',
             enum: ['fail', 'error'],
-            example: 'fail',
           },
           message: {
             type: 'string',
-            example: 'Invalid email or password',
+          },
+        },
+      },
+    },
+    // Define reusable HTTP error responses.
+    responses: {
+      BadRequest: {
+        description: 'Invalid request or validation failed',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+            example: {
+              success: false,
+              status: 'fail',
+              message: 'Invalid request or validation failed',
+            },
+          },
+        },
+      },
+      Unauthorized: {
+        description: 'Authentication failed or credentials are invalid',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+            example: {
+              success: false,
+              status: 'fail',
+              message: 'Authentication failed or credentials are invalid',
+            },
+          },
+        },
+      },
+      Forbidden: {
+        description: 'Access denied',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+            example: {
+              success: false,
+              status: 'fail',
+              message: 'Access denied',
+            },
+          },
+        },
+      },
+      Conflict: {
+        description: 'Resource already exists',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+            example: {
+              success: false,
+              status: 'fail',
+              message: 'Resource already exists',
+            },
+          },
+        },
+      },
+      InternalServerError: {
+        description: 'Internal server error',
+        content: {
+          'application/json': {
+            schema: {
+              $ref: '#/components/schemas/ErrorResponse',
+            },
+            example: {
+              success: false,
+              status: 'error',
+              message: 'Internal server error',
+            },
           },
         },
       },
@@ -152,13 +228,13 @@ const swaggerDocument = {
             },
           },
           400: {
-            description: 'Validation failed',
+            $ref: '#/components/responses/BadRequest',
           },
           409: {
-            description: 'User already exists',
+            $ref: '#/components/responses/Conflict',
           },
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
@@ -240,16 +316,16 @@ const swaggerDocument = {
             },
           },
           400: {
-            description: 'Validation failed',
+            $ref: '#/components/responses/BadRequest',
           },
           401: {
-            description: 'Invalid email or password',
+            $ref: '#/components/responses/Unauthorized',
           },
           403: {
-            description: 'Account is inactive',
+            $ref: '#/components/responses/Forbidden',
           },
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
@@ -309,11 +385,11 @@ const swaggerDocument = {
           },
 
           401: {
-            description: 'Missing, invalid, expired or reused refresh token',
+            $ref: '#/components/responses/Unauthorized',
           },
 
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
@@ -370,11 +446,11 @@ const swaggerDocument = {
           },
 
           401: {
-            description: 'Missing, invalid or revoked refresh token',
+            $ref: '#/components/responses/Unauthorized',
           },
 
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
@@ -429,11 +505,11 @@ const swaggerDocument = {
           },
 
           401: {
-            description: 'Missing, invalid or expired access token',
+            $ref: '#/components/responses/Unauthorized',
           },
 
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
@@ -475,15 +551,15 @@ const swaggerDocument = {
           },
 
           401: {
-            description: 'Missing, invalid or expired access token',
+            $ref: '#/components/responses/Unauthorized',
           },
 
           403: {
-            description: 'Access denied. Admin role required.',
+            $ref: '#/components/responses/Forbidden',
           },
 
           500: {
-            description: 'Internal server error',
+            $ref: '#/components/responses/InternalServerError',
           },
         },
       },
