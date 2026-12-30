@@ -66,6 +66,47 @@ const swaggerDocument = {
         responses: {
           201: {
             description: 'User registered successfully',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    success: {
+                      type: 'boolean',
+                      example: true,
+                    },
+                    message: {
+                      type: 'string',
+                      example: 'User registered successfully',
+                    },
+                    data: {
+                      type: 'object',
+                      properties: {
+                        id: {
+                          type: 'string',
+                          example: '507f1f77bcf86cd799439011',
+                        },
+                        name: {
+                          type: 'string',
+                          example: 'Rahul Kumar',
+                        },
+                        email: {
+                          type: 'string',
+                          format: 'email',
+                          example: 'rahul@example.com',
+                        },
+                        role: {
+                          type: 'string',
+                        },
+                        isActive: {
+                          type: 'boolean',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
           },
           400: {
             description: 'Validation failed',
