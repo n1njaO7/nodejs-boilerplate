@@ -23,6 +23,15 @@ const swaggerDocument = {
   ],
 
   components: {
+    securitySchemes: {
+      refreshCookie: {
+        type: 'apiKey',
+        in: 'cookie',
+        name: 'refreshToken',
+        description: 'HTTP-only refresh token cookie received during login.',
+      },
+    },
+
     schemas: {
       UserResponse: {
         type: 'object',
