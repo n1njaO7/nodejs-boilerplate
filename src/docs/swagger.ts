@@ -567,6 +567,9 @@ const swaggerDocument = {
   },
 };
 
+// Export the OpenAPI document.
+export { swaggerDocument };
+
 // Export Swagger UI middleware
 export const swaggerServe = swaggerUi.serve;
 export const swaggerSetup = swaggerUi.setup(swaggerDocument);
