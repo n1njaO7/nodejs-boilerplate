@@ -54,8 +54,7 @@ middleware, authentication, authorization, and centralized utilities.
 ### Common Utilities and API Documentation
 
 - Pagination and date utilities
-- Multer file upload middleware (memory storage, image type
-  validation, and 5 MB size limit)
+- Multer file upload middleware (memory storage, image type validation, and 5 MB size limit)
 - Swagger/OpenAPI documentation
 - Postman collection
 
@@ -170,9 +169,6 @@ Manually verified using Postman:
 - Refresh token flow
 - Admin route rejection for a normal user
 - Logout and refresh rejection after logout
-
-Admin-role successful access, Multer runtime testing, and automated
-tests are pending.
 
 ## Code Quality
 
